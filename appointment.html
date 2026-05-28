@@ -1,0 +1,671 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AppointEase - Book an Appointment</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .receipt-font {
+            font-family: 'Courier Prime', monospace;
+        }
+
+        .booked-day {
+            background-color: #3b82f6 !important;
+            color: white !important;
+            font-weight: bold;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+    <!-- HEADER -->
+    <header class="bg-white shadow-sm w-full py-4 px-6 flex items-center justify-between sticky top-0 z-50">
+
+        <div class="flex items-center gap-3">
+            <img src="logo.jpg"
+                 alt="AppointEase Logo"
+                 class="h-16 w-auto object-contain"
+                 onerror="this.src='https://placehold.co/64x64/3b82f6/white?text=AE'">
+
+            <span class="text-2xl font-bold text-blue-600 tracking-tight">
+                AppointEase
+            </span>
+        </div>
+
+        <nav>
+            <a href="index.html"
+               class="text-sm font-semibold text-gray-600 hover:text-blue-600 transition">
+                Return Home
+            </a>
+        </nav>
+
+    </header>
+
+    <!-- MAIN -->
+    <main class="flex-grow max-w-2xl mx-auto w-full p-4 space-y-6 my-8">
+
+        <!-- FORM SECTION -->
+        <div id="booking-form-view"
+             class="bg-white p-8 rounded-lg shadow-md border border-gray-200">
+
+            <h1 class="text-xl font-bold text-gray-800 mb-1">
+                Book an Appointment
+            </h1>
+
+            <p class="text-xs text-gray-500 mb-6 uppercase tracking-widest">
+                Schedule your visit
+            </p>
+
+            <form id="appointmentForm" class="space-y-5">
+
+                <!-- PERSONAL DETAILS -->
+                <div class="space-y-3">
+
+                    <h2 class="text-[10px] font-bold text-blue-600 uppercase tracking-wider border-b pb-1">
+                        Personal Details
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+
+                        <input type="text"
+                               name="name"
+                               id="fullName"
+                               placeholder="Full Name"
+                               required
+                               class="w-full p-2 text-sm border-b border-gray-300 focus:border-blue-500 outline-none">
+
+                        <input type="number"
+                               name="age"
+                               id="age"
+                               placeholder="Age"
+                               required
+                               class="w-full p-2 text-sm border-b border-gray-300 focus:border-blue-500 outline-none">
+
+                        <select name="gender"
+                                id="gender"
+                                required
+                                class="w-full p-2 text-sm border-b border-gray-300 outline-none text-gray-600">
+
+                            <option value="">Sex/Gender</option>
+                            <option>Male</option>
+                            <option>Female</option>
+                            <option>Other</option>
+
+                        </select>
+
+                        <input type="date"
+                               name="birthdate"
+                               id="birthdate"
+                               required
+                               class="w-full p-2 text-sm border-b border-gray-300 outline-none text-gray-600">
+
+                        <input type="text"
+                               name="address"
+                               id="address"
+                               placeholder="Home Address"
+                               required
+                               class="col-span-full w-full p-2 text-sm border-b border-gray-300 focus:border-blue-500 outline-none">
+
+                    </div>
+
+                </div>
+
+                <!-- APPOINTMENT DETAILS -->
+                <div class="space-y-3">
+
+                    <h2 class="text-[10px] font-bold text-blue-600 uppercase tracking-wider border-b pb-1">
+                        Appointment Details
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+
+                        <select id="doctorSelect"
+                                name="doctor"
+                                required
+                                class="w-full p-2 text-sm border-b border-gray-300 outline-none text-gray-600"
+                                onchange="updateAvailability()">
+
+                            <option value="">Preferred Doctor</option>
+                            <option value="Dr. Maria Elena Santos">Dr. Maria Elena Santos</option>
+                            <option value="Dr. Jonathan Reyes">Dr. Jonathan Reyes</option>
+                            <option value="Dr. Angela Cruz">Dr. Angela Cruz</option>
+                            <option value="Dr. Kenneth Lim">Dr. Kenneth Lim</option>
+                            <option value="Dr. Sofia Martinez">Dr. Sofia Martinez</option>
+
+                        </select>
+
+                        <select name="service"
+                                id="service"
+                                required
+                                class="w-full p-2 text-sm border-b border-gray-300 outline-none text-gray-600">
+
+                            <option value="">Select Service</option>
+                            <option>General Physician</option>
+                            <option>Pediatric Consultation</option>
+                            <option>Cardio Consultation</option>
+                            <option>Dentist</option>
+                            <option>OB Gyne</option>
+                            <option>Laboratory Tests</option>
+                            <option>Vaccination Services</option>
+                            <option>Follow-up Consultation</option>
+
+                        </select>
+
+                        <select name="consultationType"
+                                id="consultationType"
+                                required
+                                class="w-full p-2 text-sm border-b border-gray-300 outline-none text-gray-600">
+
+                            <option value="">Consultation Type</option>
+                            <option>Face-to-face</option>
+                            <option>Online</option>
+
+                        </select>
+
+                        <input type="date"
+                               id="appointmentDate"
+                               name="appDate"
+                               required
+                               class="w-full p-2 text-sm border-b border-gray-300 outline-none text-gray-600">
+
+                        <input type="time"
+                               name="appTime"
+                               id="appTime"
+                               required
+                               class="w-full p-2 text-sm border-b border-gray-300 outline-none text-gray-600">
+
+                        <input type="text"
+                               name="hmo"
+                               id="hmo"
+                               placeholder="HMO/Insurance (Optional)"
+                               class="w-full p-2 text-sm border-b border-gray-300 focus:border-blue-500 outline-none">
+
+                        <input type="text"
+                               name="emergency"
+                               id="emergency"
+                               placeholder="Emergency Contact Person"
+                               required
+                               class="col-span-full w-full p-2 text-sm border-b border-gray-300 focus:border-blue-500 outline-none">
+
+                        <textarea name="symptoms"
+                                  id="symptoms"
+                                  placeholder="Reason for Consultation / Symptoms"
+                                  class="col-span-full w-full p-2 text-sm border-b border-gray-300 focus:border-blue-500 outline-none h-20"></textarea>
+
+                    </div>
+
+                </div>
+
+                <!-- BUTTON -->
+                <button type="button"
+                        onclick="openTermsModal()"
+                        class="w-full bg-blue-600 text-white font-bold py-3 rounded hover:bg-blue-700 transition duration-300 shadow text-sm">
+
+                    Confirm Appointment
+
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- RECEIPT SECTION -->
+        <div id="invoiceSection"
+             class="hidden bg-white p-8 shadow-2xl border-2 border-dashed border-gray-400 max-w-md mx-auto relative">
+
+            <div class="flex items-center justify-center gap-2 mb-6">
+
+                <img src="logo.jpg"
+                     alt="Logo"
+                     class="h-10 w-auto"
+                     onerror="this.style.display='none'">
+
+                <h2 class="text-xl font-bold text-gray-900 tracking-tight">
+                    AppointEase
+                </h2>
+
+            </div>
+
+            <div class="text-center space-y-1 mb-6">
+
+                <p class="text-[10px] text-gray-500 uppercase tracking-widest font-bold">
+                    Appointment Slip
+                </p>
+
+            </div>
+
+            <div id="invoiceContent"
+                 class="space-y-2 text-sm receipt-font text-gray-800 border-t border-b border-gray-300 py-6">
+
+            </div>
+
+            <div class="mt-8 flex gap-3">
+
+                <button onclick="hideInvoice()"
+                        class="flex-1 bg-gray-200 text-gray-700 py-2 rounded text-sm hover:bg-gray-300 transition">
+
+                    OKAY
+
+                </button>
+
+                <button onclick="resetForm()"
+                        class="flex-1 bg-blue-600 text-white py-2 rounded text-sm hover:bg-blue-700 transition">
+
+                    BOOK ANOTHER
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- CALENDAR -->
+        <div id="calendar-section"
+             class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+
+            <h2 class="text-xs font-bold text-gray-700 mb-4 uppercase tracking-wider">
+                Clinic Schedule
+            </h2>
+
+            <div id="calendarGrid"
+                 class="calendar-grid gap-1 text-center text-[10px] border p-2 rounded">
+
+                <div class="font-bold text-blue-600 py-1">Sun</div>
+                <div class="font-bold text-blue-600 py-1">Mon</div>
+                <div class="font-bold text-blue-600 py-1">Tue</div>
+                <div class="font-bold text-blue-600 py-1">Wed</div>
+                <div class="font-bold text-blue-600 py-1">Thu</div>
+                <div class="font-bold text-blue-600 py-1">Fri</div>
+                <div class="font-bold text-blue-600 py-1">Sat</div>
+
+            </div>
+
+            <p id="availabilityMsg"
+               class="mt-4 text-[10px] text-gray-500 italic"></p>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="text-center pb-8 text-gray-400 text-[10px] space-y-2">
+
+        <p>&copy; 2026 AppointEase Clinic Management.</p>
+
+        <div class="flex justify-center gap-4 text-blue-600">
+
+            <a href="privacy-policy.html" class="hover:underline">
+                Privacy Policy
+            </a>
+
+            <a href="terms-and-conditions.html" class="hover:underline">
+                Terms & Conditions
+            </a>
+
+        </div>
+
+    </footer>
+
+    <!-- TERMS MODAL -->
+    <div id="termsModal"
+         class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+
+        <div class="bg-white max-w-3xl w-full rounded-lg shadow-2xl overflow-hidden">
+
+            <div class="bg-blue-600 text-white px-6 py-4">
+
+                <h2 class="text-lg font-bold">
+                    Terms and Conditions
+                </h2>
+
+                <p class="text-xs opacity-80">
+                    Last Updated: May 29, 2026
+                </p>
+
+            </div>
+
+            <div class="p-6 max-h-[70vh] overflow-y-auto text-sm text-gray-700 space-y-4">
+
+                <p>
+                    Welcome to the online scheduling and medication refill portal of AppointEase.
+                    By accessing or using this website hosted via Google Sites,
+                    you agree to comply with and be bound by the following Terms and Conditions.
+                </p>
+
+                <div>
+                    <h3 class="font-bold text-blue-600 mb-1">
+                        1. No Medical Advice for Emergencies
+                    </h3>
+
+                    <p>
+                        THIS WEBSITE IS NOT FOR EMERGENCY MEDICAL USE.
+                        If you are experiencing a life-threatening medical emergency,
+                        proceed immediately to the nearest hospital emergency room
+                        or contact emergency services.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="font-bold text-blue-600 mb-1">
+                        2. Services Provided
+                    </h3>
+
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Clinical Checkup Requests</li>
+                        <li>Medication Refill Requests</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="font-bold text-blue-600 mb-1">
+                        3. Medication Refill Policies
+                    </h3>
+
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Prior prescription required</li>
+                        <li>24–48 hours processing time</li>
+                        <li>Doctor may require follow-up consultation</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="font-bold text-blue-600 mb-1">
+                        4. User Responsibilities & Data Accuracy
+                    </h3>
+
+                    <p>
+                        Users must provide accurate and complete information.
+                        Fraudulent submissions are prohibited.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="font-bold text-blue-600 mb-1">
+                        5. Privacy and Security
+                    </h3>
+
+                    <p>
+                        Your information is handled in compliance with the
+                        Philippine Data Privacy Act of 2012 (RA 10173).
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="font-bold text-blue-600 mb-1">
+                        6. Limitation of Liability
+                    </h3>
+
+                    <p>
+                        AppointEase shall not be liable for delays caused by
+                        internet outages or incomplete information submissions.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="font-bold text-blue-600 mb-1">
+                        7. Governing Law
+                    </h3>
+
+                    <p>
+                        Governed by the laws of the Republic of the Philippines.
+                    </p>
+                </div>
+
+                <div class="border rounded p-4 bg-gray-50">
+
+                    <label class="flex items-start gap-3 text-xs leading-relaxed">
+
+                        <input type="checkbox"
+                               id="agreeCheckbox"
+                               class="mt-1">
+
+                        <span>
+                            By checking "I Agree" below, I explicitly acknowledge
+                            that I have read, understood, and accept the Terms and
+                            Conditions of this portal, including the policy that
+                            this website is not for medical emergencies.
+
+                            Furthermore, I give my explicit consent to the collection,
+                            processing, storage, and disposal of my personal and
+                            sensitive health information by AppointEase for scheduling
+                            and medication refill purposes, in full compliance with the
+                            Philippine Data Privacy Act of 2012 (RA 10173) and the
+                            clinic's published Privacy Policy.
+                        </span>
+
+                    </label>
+
+                </div>
+
+                <div class="text-xs text-gray-500 border-t pt-4">
+
+                    <p><strong>Clinic Name:</strong> AppointEase</p>
+                    <p><strong>Phone:</strong> (+63)912-345-6789</p>
+                    <p><strong>Email:</strong> appointease@gmail.com</p>
+                    <p><strong>Address:</strong> 124 Luna Street, Balibago, Angeles City</p>
+
+                </div>
+
+            </div>
+
+            <div class="flex gap-3 p-4 border-t bg-gray-50">
+
+                <button onclick="closeTermsModal()"
+                        class="flex-1 py-2 rounded bg-gray-200 hover:bg-gray-300 text-sm">
+
+                    Cancel
+
+                </button>
+
+                <button onclick="confirmTerms()"
+                        class="flex-1 py-2 rounded bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">
+
+                    I Agree & Continue
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- SCRIPT -->
+    <script>
+
+        const doctors = {
+
+            "Dr. Maria Elena Santos": "Available Days: Mon, Wed, Fri",
+            "Dr. Jonathan Reyes": "Available Days: Tue, Thu",
+            "Dr. Angela Cruz": "Available Days: Mon, Thu",
+            "Dr. Kenneth Lim": "Available Days: Tue, Wed, Thu, Fri",
+            "Dr. Sofia Martinez": "Available Days: Mon, Tue, Wed, Thu, Fri"
+
+        };
+
+        let bookedDates = JSON.parse(localStorage.getItem('bookedDates') || '[]');
+
+        function initCalendar() {
+
+            const grid = document.getElementById('calendarGrid');
+
+            while (grid.children.length > 7) {
+                grid.removeChild(grid.lastChild);
+            }
+
+            const daysInMonth = 31;
+
+            for (let i = 1; i <= daysInMonth; i++) {
+
+                const dayDiv = document.createElement('div');
+
+                dayDiv.className = "p-1 border rounded transition";
+                dayDiv.innerText = i;
+
+                if (bookedDates.includes(i)) {
+
+                    dayDiv.classList.add('booked-day');
+
+                } else {
+
+                    dayDiv.classList.add('hover:bg-gray-50');
+
+                }
+
+                grid.appendChild(dayDiv);
+
+            }
+
+        }
+
+        function updateAvailability() {
+
+            const doctor = document.getElementById('doctorSelect').value;
+
+            const msg = document.getElementById('availabilityMsg');
+
+            msg.innerText = doctors[doctor]
+                || "Please select a doctor to view their availability.";
+
+        }
+
+        function openTermsModal() {
+
+            const form = document.getElementById('appointmentForm');
+
+            if (!form.checkValidity()) {
+
+                form.reportValidity();
+                return;
+
+            }
+
+            document.getElementById('termsModal').classList.remove('hidden');
+
+        }
+
+        function closeTermsModal() {
+
+            document.getElementById('termsModal').classList.add('hidden');
+
+        }
+
+        function confirmTerms() {
+
+            const checkbox = document.getElementById('agreeCheckbox');
+
+            if (!checkbox.checked) {
+
+                alert("Please agree to the Terms and Conditions first.");
+                return;
+
+            }
+
+            document.getElementById('termsModal').classList.add('hidden');
+
+            submitForm();
+
+        }
+
+        function submitForm() {
+
+            const dateInput = document.getElementById('appointmentDate').value;
+
+            const day = new Date(dateInput).getDate();
+
+            if (!bookedDates.includes(day)) {
+
+                bookedDates.push(day);
+
+                localStorage.setItem('bookedDates', JSON.stringify(bookedDates));
+
+            }
+
+            const invoice = document.getElementById('invoiceContent');
+
+            const appointmentId = 'AE-' + Math.floor(1000 + Math.random() * 9000);
+
+            invoice.innerHTML = `
+                <div class="flex justify-between font-bold">
+                    <span>ID:</span>
+                    <span>${appointmentId}</span>
+                </div>
+
+                <div class="flex justify-between">
+                    <span>Patient:</span>
+                    <span>${document.getElementById('fullName').value}</span>
+                </div>
+
+                <div class="flex justify-between">
+                    <span>Doctor:</span>
+                    <span>${document.getElementById('doctorSelect').value}</span>
+                </div>
+
+                <div class="flex justify-between">
+                    <span>Service:</span>
+                    <span>${document.getElementById('service').value}</span>
+                </div>
+
+                <div class="flex justify-between">
+                    <span>Date:</span>
+                    <span>${dateInput}</span>
+                </div>
+
+                <div class="flex justify-between">
+                    <span>Time:</span>
+                    <span>${document.getElementById('appTime').value}</span>
+                </div>
+            `;
+
+            document.getElementById('invoiceSection').classList.remove('hidden');
+
+            document.getElementById('booking-form-view').classList.add('hidden');
+
+            initCalendar();
+
+        }
+
+        function hideInvoice() {
+
+            document.getElementById('invoiceSection').classList.add('hidden');
+
+            document.getElementById('booking-form-view').classList.remove('hidden');
+
+        }
+
+        function resetForm() {
+
+            document.getElementById('appointmentForm').reset();
+
+            document.getElementById('invoiceSection').classList.add('hidden');
+
+            document.getElementById('booking-form-view').classList.remove('hidden');
+
+            document.getElementById('agreeCheckbox').checked = false;
+
+            initCalendar();
+
+        }
+
+        window.onload = () => initCalendar();
+
+    </script>
+
+</body>
+</html>

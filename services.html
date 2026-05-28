@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Medical Services | AppointEase</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .service-card { transition: transform 0.3s ease, shadow 0.3s ease; cursor: pointer; }
+        .service-card:hover { transform: translateY(-5px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <nav class="bg-white shadow-sm sticky top-0 z-40 border-b border-slate-100">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <img src="logo.jpg" onerror="this.style.display='none'" class="h-12 w-auto object-contain">
+                <h1 class="text-xl font-bold text-blue-600">AppointEase</h1>
+            </div>
+            <a href="index.html" class="text-sm font-medium text-slate-600 hover:text-blue-600 transition">← Back to Home</a>
+        </div>
+    </nav>
+
+    <header class="py-16 bg-blue-700 text-white text-center">
+        <div class="max-w-4xl mx-auto px-4">
+            <h2 class="text-4xl font-extrabold mb-4">Our Medical Services</h2>
+            <p class="text-blue-100 text-lg">Comprehensive care for you and your family.</p>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-12">
+        
+        <section class="mb-20">
+            <h2 class="text-3xl font-extrabold text-center mb-12">Services Offered</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- Services Cards -->
+                <div onclick="showDetails('General Physician', 'Our General Physicians provide primary healthcare for adults and children, focusing on disease prevention, health maintenance, and treatment of acute and chronic illnesses.')" class="service-card bg-white p-6 rounded-2xl shadow border border-slate-100 flex flex-col items-center gap-4">
+                    <div class="w-24 h-24 rounded-full bg-blue-100 flex items-center justify-center"><img src="gen.jpg" onerror="this.src='https://placehold.co/80x80/bae6fd/0369a1?text=GP'" class="w-16 h-16 object-contain"></div>
+                    <span class="font-bold text-center text-sm">General Physician</span>
+                </div>
+                <div onclick="showDetails('Pediatric Consultation', 'Dedicated to the physical, emotional, and social health of infants, children, and adolescents. We monitor growth and development, provide immunizations, and address childhood illnesses.')" class="service-card bg-white p-6 rounded-2xl shadow border border-slate-100 flex flex-col items-center gap-4">
+                    <div class="w-24 h-24 rounded-full bg-yellow-100 flex items-center justify-center"><img src="pedia.jpg" onerror="this.src='https://placehold.co/80x80/fef08a/854d0e?text=Pedia'" class="w-16 h-16 object-contain"></div>
+                    <span class="font-bold text-center text-sm">Pediatric Consultation</span>
+                </div>
+                <div onclick="showDetails('Cardio Consultation', 'Specializing in the diagnosis and treatment of heart conditions, including high blood pressure, coronary artery disease, and heart rhythm disorders.')" class="service-card bg-white p-6 rounded-2xl shadow border border-slate-100 flex flex-col items-center gap-4">
+                    <div class="w-24 h-24 rounded-full bg-red-100 flex items-center justify-center"><img src="cardio.jpg" onerror="this.src='https://placehold.co/80x80/fecaca/991b1b?text=Cardio'" class="w-16 h-16 object-contain"></div>
+                    <span class="font-bold text-center text-sm">Cardio Consultation</span>
+                </div>
+                <div onclick="showDetails('Dentist', 'Providing comprehensive oral health care, including routine checkups, dental cleanings, tooth extractions, and restorative procedures.')" class="service-card bg-white p-6 rounded-2xl shadow border border-slate-100 flex flex-col items-center gap-4">
+                    <div class="w-24 h-24 rounded-full bg-slate-200 flex items-center justify-center"><img src="dentist.jpg" onerror="this.src='https://placehold.co/80x80/e2e8f0/475569?text=Teeth'" class="w-16 h-16 object-contain"></div>
+                    <span class="font-bold text-center text-sm">Dentist</span>
+                </div>
+                <div onclick="showDetails('OB Gyne', 'Specializing in women\'s reproductive health, including pregnancy care, childbirth, and the diagnosis and treatment of conditions affecting the female reproductive system.')" class="service-card bg-white p-6 rounded-2xl shadow border border-slate-100 flex flex-col items-center gap-4">
+                    <div class="w-24 h-24 rounded-full bg-pink-100 flex items-center justify-center"><img src="ob.jpg" onerror="this.src='https://placehold.co/80x80/fbcfe8/9d174d?text=OB'" class="w-16 h-16 object-contain"></div>
+                    <span class="font-bold text-center text-sm">OB Gyne</span>
+                </div>
+                <div onclick="showDetails('Laboratory Tests', 'Diagnostic laboratory services, including blood tests, urine analysis, and screenings to support informed clinical decisions.')" class="service-card bg-white p-6 rounded-2xl shadow border border-slate-100 flex flex-col items-center gap-4">
+                    <div class="w-24 h-24 rounded-full bg-green-100 flex items-center justify-center"><img src="lab.jpg" onerror="this.src='https://placehold.co/80x80/dcfce7/166534?text=Lab'" class="w-16 h-16 object-contain"></div>
+                    <span class="font-bold text-center text-sm">Laboratory Tests</span>
+                </div>
+                <div onclick="showDetails('Vaccination Services', 'Essential for preventing infectious diseases. We provide routine vaccinations for all ages, including seasonal flu shots and standard immunizations.')" class="service-card bg-white p-6 rounded-2xl shadow border border-slate-100 flex flex-col items-center gap-4">
+                    <div class="w-24 h-24 rounded-full bg-purple-100 flex items-center justify-center"><img src="vac.jpg" onerror="this.src='https://placehold.co/80x80/e9d5ff/6b21a8?text=Vac'" class="w-16 h-16 object-contain"></div>
+                    <span class="font-bold text-center text-sm">Vaccination Services</span>
+                </div>
+                <div onclick="showDetails('Follow-up Consultation', 'Ensuring your treatment plan is working as expected. These sessions monitor recovery and provide ongoing support.')" class="service-card bg-white p-6 rounded-2xl shadow border border-slate-100 flex flex-col items-center gap-4">
+                    <div class="w-24 h-24 rounded-full bg-orange-100 flex items-center justify-center"><img src="follow.jpg" onerror="this.src='https://placehold.co/80x80/ffedd5/9a3412?text=Follow'" class="w-16 h-16 object-contain"></div>
+                    <span class="font-bold text-center text-sm">Follow-up Consultation</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Doctors List -->
+        <h2 class="text-3xl font-extrabold text-center mb-12">Our Specialized Doctors</h2>
+        <div class="space-y-6">
+            <div class="bg-white p-6 rounded-2xl shadow border border-slate-100 flex items-center gap-6">
+                <img src="maria.jpg" onerror="this.src='https://placehold.co/100x100/e2e8f0/64748b?text=Dr'" class="w-20 h-20 rounded-full object-cover">
+                <div><h3 class="font-bold text-lg">Dr. Maria Elena Santos, MD, FPNA</h3><p class="text-sm text-slate-500">General Physician | Mon, Wed, Fri</p></div>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow border border-slate-100 flex items-center gap-6">
+                <img src="jonathan.jpg" onerror="this.src='https://placehold.co/100x100/e2e8f0/64748b?text=Dr'" class="w-20 h-20 rounded-full object-cover">
+                <div><h3 class="font-bold text-lg">Dr. Jonathan Reyes, MD, DPPS</h3><p class="text-sm text-slate-500">Pediatrician | Tue, Thu</p></div>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow border border-slate-100 flex items-center gap-6">
+                <img src="angela.jpg" onerror="this.src='https://placehold.co/100x100/e2e8f0/64748b?text=Dr'" class="w-20 h-20 rounded-full object-cover">
+                <div><h3 class="font-bold text-lg">Dr. Angela Cruz, MD, DPSC</h3><p class="text-sm text-slate-500">Cardiologist | Mon, Thu</p></div>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow border border-slate-100 flex items-center gap-6">
+                <img src="lim.jpg" onerror="this.src='https://placehold.co/100x100/e2e8f0/64748b?text=Dr'" class="w-20 h-20 rounded-full object-cover">
+                <div><h3 class="font-bold text-lg">Dr. Kenneth Lim, DMD</h3><p class="text-sm text-slate-500">Dentist | Tue to Fri</p></div>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow border border-slate-100 flex items-center gap-6">
+                <img src="sofia.jpg" onerror="this.src='https://placehold.co/100x100/e2e8f0/64748b?text=Dr'" class="w-20 h-20 rounded-full object-cover">
+                <div><h3 class="font-bold text-lg">Dr. Sofia Martinez, MD, DPSOG</h3><p class="text-sm text-slate-500">OB-Gynecologist | Mon to Fri</p></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal -->
+    <div id="modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-3xl p-8 max-w-lg w-full shadow-2xl relative">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-red-500 font-bold text-xl">✕</button>
+            <h2 id="modalTitle" class="text-2xl font-bold mb-4 text-blue-600"></h2>
+            <p id="modalBody" class="text-slate-600 leading-relaxed mb-6"></p>
+            <a href="appointment.html" class="block text-center bg-blue-600 text-white py-3 rounded-xl font-bold hover:bg-blue-700 transition">Book Appointment</a>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('modal');
+        function showDetails(title, body) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalBody').innerText = body;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    </script>
+</body>
+</html>

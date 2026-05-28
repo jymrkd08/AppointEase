@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Doctors | AppointEase</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Modern Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .doctor-card {
+            transition: all 0.35s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.15);
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+        }
+
+        .glow-border {
+            position: absolute;
+            inset: 0;
+            border-radius: 1rem;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(59,130,246,0.4), rgba(147,197,253,0.1));
+            mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body class="bg-gradient-to-b from-slate-50 via-blue-50 to-slate-100 text-slate-800">
+
+<!-- NAV -->
+<nav class="sticky top-0 z-50 glass border-b border-slate-200/60">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+        
+        <div class="flex items-center gap-3">
+            <img src="logo.jpg"
+                 class="h-14 w-auto object-contain"
+                 alt="AppointEase Logo"
+                 onerror="this.src='https://placehold.co/120x60?text=Logo'">
+
+            <h1 class="text-2xl font-bold text-blue-600 tracking-tight">
+                AppointEase
+            </h1>
+        </div>
+
+        <a href="index.html"
+           class="text-blue-600 hover:text-blue-800 font-semibold transition">
+           ← Back to Home
+        </a>
+    </div>
+</nav>
+
+<!-- HEADER -->
+<header class="py-14 px-4 text-center">
+    <h2 class="text-5xl font-extrabold text-slate-900 mb-4 tracking-tight">
+        Our Medical Specialists
+    </h2>
+    <p class="text-slate-600 max-w-2xl mx-auto text-base leading-relaxed">
+        Providing quality healthcare services with our expert team of doctors and specialists.
+    </p>
+</header>
+
+<!-- MAIN -->
+<main class="max-w-6xl mx-auto px-6 pb-24">
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+
+        <!-- CARD TEMPLATE STYLE APPLIED TO ALL -->
+
+        <!-- Doctor 1 -->
+        <div class="doctor-card bg-white rounded-2xl shadow-lg p-6 border border-slate-100">
+            <div class="glow-border"></div>
+
+            <img src="gen.jpg" alt="General Physician"
+                 class="w-16 h-16 rounded-xl mb-4 object-cover ring-2 ring-blue-100"
+                 onerror="this.src='https://placehold.co/100x100?text=Gen'">
+
+            <h3 class="text-xl font-bold">Dr. Maria Elena Santos</h3>
+            <p class="text-blue-600 text-sm font-semibold mt-1">General Physician (MD, FPNA)</p>
+
+            <div class="mt-4 space-y-2 text-sm text-slate-600">
+                <p><strong>Services:</strong> Primary healthcare, diagnosis, health management.</p>
+                <p><strong>Schedule:</strong> Mon, Wed, Fri | 8:00 AM – 12:00 NN</p>
+            </div>
+
+            <img src="maria.jpg" alt="Dr. Maria"
+                 class="w-full h-40 mt-5 rounded-xl object-cover shadow-sm"
+                 onerror="this.src='https://placehold.co/300x160?text=Maria'">
+        </div>
+
+        <!-- Doctor 2 -->
+        <div class="doctor-card bg-white rounded-2xl shadow-lg p-6 border border-slate-100">
+            <div class="glow-border"></div>
+
+            <img src="pedia.jpg" alt="Pediatric"
+                 class="w-16 h-16 rounded-xl mb-4 object-cover ring-2 ring-blue-100"
+                 onerror="this.src='https://placehold.co/100x100?text=Pedia'">
+
+            <h3 class="text-xl font-bold">Dr. Jonathan Reyes</h3>
+            <p class="text-blue-600 text-sm font-semibold mt-1">Pediatrician (MD, DPPS)</p>
+
+            <div class="mt-4 space-y-2 text-sm text-slate-600">
+                <p><strong>Services:</strong> Child healthcare, growth monitoring, treatment.</p>
+                <p><strong>Schedule:</strong> Tue, Thu | 8:00 AM – 12:00 NN</p>
+            </div>
+
+            <img src="jonathan.jpg" alt="Dr. Jonathan"
+                 class="w-full h-40 mt-5 rounded-xl object-cover shadow-sm"
+                 onerror="this.src='https://placehold.co/300x160?text=Jonathan'">
+        </div>
+
+        <!-- Doctor 3 -->
+        <div class="doctor-card bg-white rounded-2xl shadow-lg p-6 border border-slate-100">
+            <div class="glow-border"></div>
+
+            <img src="cardio.jpg" alt="Cardio"
+                 class="w-16 h-16 rounded-xl mb-4 object-cover ring-2 ring-blue-100"
+                 onerror="this.src='https://placehold.co/100x100?text=Cardio'">
+
+            <h3 class="text-xl font-bold">Dr. Angela Cruz</h3>
+            <p class="text-blue-600 text-sm font-semibold mt-1">Cardiologist (MD, DPSC)</p>
+
+            <div class="mt-4 space-y-2 text-sm text-slate-600">
+                <p><strong>Services:</strong> Heart check-ups, ECG, disease management.</p>
+                <p><strong>Schedule:</strong> Mon, Thu | 1:00 PM – 5:00 PM</p>
+            </div>
+
+            <img src="angela.jpg" alt="Dr. Angela"
+                 class="w-full h-40 mt-5 rounded-xl object-cover shadow-sm"
+                 onerror="this.src='https://placehold.co/300x160?text=Angela'">
+        </div>
+
+        <!-- Doctor 4 -->
+        <div class="doctor-card bg-white rounded-2xl shadow-lg p-6 border border-slate-100">
+            <div class="glow-border"></div>
+
+            <img src="dentist.jpg" alt="Dentist"
+                 class="w-16 h-16 rounded-xl mb-4 object-cover ring-2 ring-blue-100"
+                 onerror="this.src='https://placehold.co/100x100?text=Dentist'">
+
+            <h3 class="text-xl font-bold">Dr. Kenneth Lim</h3>
+            <p class="text-blue-600 text-sm font-semibold mt-1">Dentist (DMD)</p>
+
+            <div class="mt-4 space-y-2 text-sm text-slate-600">
+                <p><strong>Services:</strong> Extraction, Cleaning, Fillings, Braces.</p>
+                <p><strong>Schedule:</strong> Tue to Fri | 1:00 PM – 5:00 PM</p>
+            </div>
+
+            <img src="lim.jpg" alt="Dr. Lim"
+                 class="w-full h-40 mt-5 rounded-xl object-cover shadow-sm"
+                 onerror="this.src='https://placehold.co/300x160?text=Lim'">
+        </div>
+
+        <!-- Doctor 5 -->
+        <div class="doctor-card bg-white rounded-2xl shadow-lg p-6 border border-slate-100">
+            <div class="glow-border"></div>
+
+            <img src="ob.jpg" alt="OBGYN"
+                 class="w-16 h-16 rounded-xl mb-4 object-cover ring-2 ring-blue-100"
+                 onerror="this.src='https://placehold.co/100x100?text=OB'">
+
+            <h3 class="text-xl font-bold">Dr. Sofia Martinez</h3>
+            <p class="text-blue-600 text-sm font-semibold mt-1">OBGYN (MD, DPSOG)</p>
+
+            <div class="mt-4 space-y-2 text-sm text-slate-600">
+                <p><strong>Services:</strong> Prenatal, Maternal assessment, Nutrition.</p>
+                <p><strong>Schedule:</strong> Mon to Fri | 9:00 AM – 1:00 PM</p>
+            </div>
+
+            <img src="sofia.jpg" alt="Dr. Sofia"
+                 class="w-full h-40 mt-5 rounded-xl object-cover shadow-sm"
+                 onerror="this.src='https://placehold.co/300x160?text=Sofia'">
+        </div>
+
+    </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="text-center py-10 text-slate-500 text-sm border-t border-slate-200">
+    &copy; 2026 AppointEase. All rights reserved.
+</footer>
+
+</body>
+</html>

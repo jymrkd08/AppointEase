@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | AppointEase</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3068E7',
+                        heading: '#121726',
+                        bodyBg: '#F8F9FB',
+                        cardBg: '#FFFFFF',
+                        border: '#AEB3C1',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-bodyBg text-[#121726] font-sans">
+
+    <header class="bg-cardBg shadow-sm sticky top-0 z-50 border-b border-border">
+        <nav class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <img src="logo.jpg" alt="AppointEase Logo" class="h-14 w-14" onerror="this.src='https://placehold.co/56x56/3068E7/white?text=AE'">
+                <span class="text-2xl font-bold text-primary">AppointEase</span>
+            </div>
+            <a href="index.html" class="text-heading hover:text-primary transition-colors font-medium">Home</a>
+        </nav>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 py-12">
+        
+        <section class="text-center mb-16">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-heading mb-4">Connecting You To Better Care</h1>
+            <p class="text-lg text-heading/80 max-w-2xl mx-auto mb-8">
+                AppointEase is a healthcare scheduling platform that makes booking medical appointments fast, easy, and convenient for everyone.
+            </p>
+        </section>
+
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+            <div class="bg-cardBg p-6 rounded-2xl shadow-sm border border-border text-center">
+                <h3 class="font-bold text-primary mb-2">Trusted Healthcare</h3>
+            </div>
+            <div class="bg-cardBg p-6 rounded-2xl shadow-sm border border-border text-center">
+                <h3 class="font-bold text-primary mb-2">Easy Scheduling</h3>
+            </div>
+            <div class="bg-cardBg p-6 rounded-2xl shadow-sm border border-border text-center">
+                <h3 class="font-bold text-primary mb-2">Patient Focused</h3>
+            </div>
+            <div class="bg-cardBg p-6 rounded-2xl shadow-sm border border-border text-center">
+                <h3 class="font-bold text-primary mb-2">Affordable Care</h3>
+            </div>
+        </section>
+
+        <section class="bg-cardBg rounded-3xl shadow-lg p-8 md:p-12 border border-border">
+            <h2 class="text-3xl font-bold mb-8 text-heading">Get In Touch</h2>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-xl font-semibold mb-6 text-heading">Contact Details</h3>
+                    <div class="space-y-6">
+                        <div>
+                            <p class="text-sm text-heading/70 uppercase tracking-wide">Clinic Name</p>
+                            <p class="font-medium text-lg">Appoint Ease</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-heading/70 uppercase tracking-wide">Phone/Mobile</p>
+                            <p class="font-medium text-lg">(+63) 912-345-6789</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-heading/70 uppercase tracking-wide">Email</p>
+                            <p class="font-medium text-lg text-primary">appointease@gmail.com</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-heading/70 uppercase tracking-wide">Physical Address</p>
+                            <p class="font-medium text-lg">124 Luna Street, Balibago, Angeles City</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rounded-2xl overflow-hidden border-2 border-border h-80">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3852.12839218678!2d120.58431807508605!3d15.157833085278783!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3396f30028fff095%3A0xad1e35944f54d7b1!2s124%20Luna%20St%2C%20Angeles%2C%20Pampanga!5e0!3m2!1sen!2sph!4v1716956600000!5m2!1sen!2sph" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-8 text-center text-heading/60 text-sm">
+        &copy; 2026 AppointEase. All rights reserved.
+    </footer>
+
+</body>
+</html>

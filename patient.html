@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AppointEase - Patient Portal</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at top left, rgba(59,130,246,0.15), transparent 30%),
+                radial-gradient(circle at bottom right, rgba(14,165,233,0.15), transparent 30%),
+                #f8fafc;
+        }
+
+        .glass {
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fade .3s ease;
+        }
+
+        .active-tab {
+            display: block;
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .sidebar-btn {
+            transition: 0.25s ease;
+        }
+
+        .sidebar-btn:hover {
+            transform: translateX(5px);
+        }
+
+        .active-btn {
+            background: linear-gradient(to right, #2563eb, #0ea5e9);
+            color: white;
+            box-shadow: 0 8px 20px rgba(37,99,235,0.25);
+        }
+
+        .record-card:hover,
+        .appointment-card:hover {
+            transform: translateY(-3px);
+            transition: 0.25s ease;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen text-gray-800">
+
+    <!-- HEADER -->
+    <header class="sticky top-0 z-50 glass border-b border-white/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+
+            <div class="flex items-center gap-3 sm:gap-4">
+                <div class="h-14 w-14 sm:h-16 sm:w-16 overflow-hidden shadow-lg shadow-blue-200 bg-white flex items-center justify-center rounded-lg p-1">
+                    <img src="logo.jpg" alt="AppointEase Logo" class="h-full w-full object-contain"
+                        onerror="this.src='https://placehold.co/120x120/2563eb/ffffff?text=AE'">
+                </div>
+
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-gray-900">AppointEase</h1>
+                    <p class="text-xs sm:text-sm text-gray-500">Connecting You To Better Care</p>
+                </div>
+            </div>
+
+            <nav class="flex flex-wrap items-center gap-2 sm:gap-3">
+                <a href="index.html" class="text-xs sm:text-sm px-3 sm:px-4 py-2 rounded-xl hover:bg-white/60 transition">
+                    Home
+                </a>
+
+                <a href="appointment.html"
+                    class="bg-gradient-to-r from-blue-600 to-cyan-500 text-white px-4 sm:px-5 py-2.5 rounded-xl shadow-lg shadow-blue-200 hover:scale-105 transition font-medium text-xs sm:text-sm">
+                    Book Appointment
+                </a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- MAIN -->
+    <main class="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 flex flex-col lg:flex-row gap-6 lg:gap-8">
+
+        <!-- SIDEBAR -->
+        <aside class="w-full lg:w-72">
+            <div class="glass rounded-3xl p-4 sm:p-5 shadow-xl sticky top-24 sm:top-28">
+
+                <div class="mb-6 sm:mb-8">
+                    <div class="bg-gradient-to-r from-blue-600 to-cyan-500 rounded-2xl p-4 sm:p-5 text-white shadow-lg">
+                        <p class="text-xs sm:text-sm opacity-90">Welcome Back</p>
+                        <h2 class="text-lg sm:text-xl font-bold mt-1">Juan Dela Cruz</h2>
+                        <p class="text-xs mt-2 opacity-80">Patient ID: AE-2026-001</p>
+                    </div>
+                </div>
+
+                <div class="space-y-2 sm:space-y-3">
+                    <button onclick="showTab('dashboard')" id="btn-dashboard"
+                        class="sidebar-btn nav-btn active-btn w-full flex items-center justify-between px-4 py-3 rounded-2xl font-medium text-sm sm:text-base">
+                        Dashboard
+                        <span>📊</span>
+                    </button>
+
+                    <button onclick="showTab('appointments')" id="btn-appointments"
+                        class="sidebar-btn nav-btn w-full bg-white/70 hover:bg-white px-4 py-3 rounded-2xl font-medium flex items-center justify-between text-sm sm:text-base">
+                        Appointments
+                        <span>📅</span>
+                    </button>
+
+                    <button onclick="showTab('history')" id="btn-history"
+                        class="sidebar-btn nav-btn w-full bg-white/70 hover:bg-white px-4 py-3 rounded-2xl font-medium flex items-center justify-between text-sm sm:text-base">
+                        History
+                        <span>🩺</span>
+                    </button>
+
+                    <button onclick="showTab('records')" id="btn-records"
+                        class="sidebar-btn nav-btn w-full bg-white/70 hover:bg-white px-4 py-3 rounded-2xl font-medium flex items-center justify-between text-sm sm:text-base">
+                        Medical Records
+                        <span>📁</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+
+        <!-- CONTENT -->
+        <section class="flex-1 space-y-6">
+
+            <!-- DASHBOARD -->
+            <div id="tab-dashboard" class="tab-content active-tab space-y-6">
+
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900">Patient Dashboard</h2>
+                    <p class="text-gray-500 mt-1 text-sm sm:text-base">Track appointments, records, and consultations securely.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+
+                    <div class="glass rounded-3xl p-5 sm:p-6 shadow-lg">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <p class="text-gray-500 text-xs sm:text-sm">Total Appointments</p>
+                                <h3 class="text-3xl sm:text-4xl font-extrabold mt-2 text-blue-600">10</h3>
+                            </div>
+                            <div class="bg-blue-100 text-blue-600 h-12 w-12 sm:h-14 sm:w-14 rounded-2xl flex items-center justify-center text-xl sm:text-2xl">
+                                📅
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass rounded-3xl p-5 sm:p-6 shadow-lg">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <p class="text-gray-500 text-xs sm:text-sm">Medical Records</p>
+                                <h3 class="text-3xl sm:text-4xl font-extrabold mt-2 text-cyan-600">10</h3>
+                            </div>
+                            <div class="bg-cyan-100 text-cyan-600 h-12 w-12 sm:h-14 sm:w-14 rounded-2xl flex items-center justify-center text-xl sm:text-2xl">
+                                📁
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass rounded-3xl p-5 sm:p-6 shadow-lg">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <p class="text-gray-500 text-xs sm:text-sm">Active Doctors</p>
+                                <h3 class="text-3xl sm:text-4xl font-extrabold mt-2 text-emerald-600">5</h3>
+                            </div>
+                            <div class="bg-emerald-100 text-emerald-600 h-12 w-12 sm:h-14 sm:w-14 rounded-2xl flex items-center justify-center text-xl sm:text-2xl">
+                                👨‍⚕️
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass rounded-3xl p-5 sm:p-6 shadow-lg">
+                    <div class="flex items-start sm:items-center justify-between mb-4 flex-col sm:flex-row gap-2">
+                        <h3 class="text-lg sm:text-xl font-bold">Upcoming Appointment</h3>
+                        <span class="bg-blue-100 text-blue-700 text-xs px-3 py-1 rounded-full font-semibold">
+                            NEXT VISIT
+                        </span>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
+                        <div>
+                            <p class="text-xl sm:text-2xl font-bold text-gray-900">Dr. Maria Santos</p>
+                            <p class="text-gray-500 mt-1 text-sm sm:text-base">General Physician Consultation</p>
+                        </div>
+
+                        <div class="flex gap-3 sm:gap-4 flex-wrap">
+                            <div class="bg-gray-100 px-4 py-3 rounded-2xl">
+                                <p class="text-xs text-gray-500">Date</p>
+                                <p class="font-semibold text-sm sm:text-base">June 1, 2026</p>
+                            </div>
+
+                            <div class="bg-gray-100 px-4 py-3 rounded-2xl">
+                                <p class="text-xs text-gray-500">Time</p>
+                                <p class="font-semibold text-sm sm:text-base">09:00 AM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- APPOINTMENTS -->
+            <div id="tab-appointments" class="tab-content space-y-5">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold">My Appointments</h2>
+                    <p class="text-gray-500 text-sm sm:text-base">View all your scheduled consultations.</p>
+                </div>
+
+                <div id="appointmentList" class="space-y-4"></div>
+            </div>
+
+
+            <!-- HISTORY -->
+            <div id="tab-history" class="tab-content space-y-5">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold">Consultation History</h2>
+                    <p class="text-gray-500 text-sm sm:text-base">Review your previous consultations and visits.</p>
+                </div>
+
+                <div id="historyList" class="space-y-4"></div>
+            </div>
+
+
+            <!-- RECORDS -->
+            <div id="tab-records" class="tab-content space-y-5">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold">Medical Records</h2>
+                    <p class="text-gray-500 text-sm sm:text-base">Securely access your records and prescriptions.</p>
+                </div>
+
+                <div id="recordsList" class="space-y-4"></div>
+            </div>
+
+        </section>
+    </main>
+
+
+    <!-- MODAL -->
+    <div id="recordModal"
+        class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-[100]">
+
+        <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden animate-[fade_.25s_ease]">
+
+            <div class="bg-gradient-to-r from-blue-600 to-cyan-500 p-5 sm:p-6 text-white">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold">AppointEase Clinic</h2>
+                        <p class="text-xs sm:text-sm opacity-80">Official Medical Record</p>
+                    </div>
+
+                    <div class="bg-white/20 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium">
+                        VERIFIED
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-5 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-3 border-b pb-4">
+                    <div>
+                        <h3 id="modalTitle" class="text-lg sm:text-xl font-bold"></h3>
+                        <p class="text-gray-500 text-xs sm:text-sm mt-1">Patient: Juan Dela Cruz</p>
+                    </div>
+
+                    <div class="text-xs sm:text-sm text-gray-500" id="modalDate"></div>
+                </div>
+
+                <div id="modalContent"
+                    class="mt-6 bg-gray-50 border border-gray-200 rounded-2xl p-4 sm:p-5 text-xs sm:text-sm whitespace-pre-line leading-6 sm:leading-7">
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mt-6 sm:mt-8 gap-4">
+                    <div class="text-xs text-gray-400">
+                        Digital Signature: AUTH-9823-X892
+                    </div>
+
+                    <button onclick="closeModal()"
+                        class="bg-gradient-to-r from-blue-600 to-cyan-500 text-white px-5 sm:px-6 py-3 rounded-2xl font-semibold shadow-lg hover:scale-105 transition text-sm sm:text-base">
+                        Close Record
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        const data = [
+            { id: 1, doc: "Dr. Maria Santos", svc: "General Physician", date: "2026-06-01", time: "09:00 AM", content: "DIAGNOSIS: Upper Respiratory Tract Infection.\n\nADVICE: Increase fluid intake, rest for 3 days.\nMEDS: Ascorbic Acid 500mg, 1x/day." },
+            { id: 2, doc: "Dr. Jonathan Reyes", svc: "Pediatric Consultation", date: "2026-06-02", time: "10:30 AM", content: "EXAM: Routine well-baby checkup.\n\nFINDINGS: Normal growth and development for age." },
+            { id: 3, doc: "Dr. Angela Cruz", svc: "Cardio Consultation", date: "2026-06-03", time: "02:00 PM", content: "TEST: Electrocardiogram (ECG).\n\nRESULT: Normal Sinus Rhythm, 72 bpm." },
+            { id: 4, doc: "Dr. Kenneth Lim", svc: "Dentist", date: "2026-06-04", time: "01:00 PM", content: "PROCEDURE: Oral Prophylaxis (Cleaning).\n\nSTATUS: Gums healthy, no active caries detected." },
+            { id: 5, doc: "Dr. Sofia Martinez", svc: "OB Gyne", date: "2026-06-05", time: "11:00 AM", content: "FINDINGS: Stable fetal heart tones. Prenatal multivitamins continued." }
+        ];
+
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active-tab');
+            });
+
+            document.getElementById(`tab-${tabId}`).classList.add('active-tab');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active-btn');
+            });
+
+            document.getElementById(`btn-${tabId}`).classList.add('active-btn');
+        }
+
+        function openModal(index) {
+            document.getElementById('modalTitle').innerText = data[index].doc + ' • ' + data[index].svc;
+            document.getElementById('modalContent').innerText = data[index].content;
+            document.getElementById('modalDate').innerText = data[index].date;
+
+            document.getElementById('recordModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('recordModal').classList.add('hidden');
+        }
+
+        function init() {
+            const appointmentList = document.getElementById('appointmentList');
+            const historyList = document.getElementById('historyList');
+            const recordsList = document.getElementById('recordsList');
+
+            appointmentList.innerHTML = data.map((d, i) => `
+                <div class="appointment-card glass rounded-3xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-lg">
+                    <div>
+                        <h3 class="font-bold text-lg text-gray-900">${d.doc}</h3>
+                        <p class="text-gray-500 text-sm mt-1">${d.svc}</p>
+                    </div>
+
+                    <div class="flex gap-4 items-center">
+                        <div class="text-right">
+                            <p class="font-semibold">${d.date}</p>
+                            <p class="text-sm text-gray-500">${d.time}</p>
+                        </div>
+
+                        <button class="bg-blue-600 text-white px-5 py-2 rounded-xl hover:bg-blue-700 transition">
+                            Active
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            historyList.innerHTML = data.map((d, i) => `
+                <div class="glass rounded-3xl p-5 shadow-lg">
+                    <div class="flex justify-between items-center gap-4 flex-wrap">
+                        <div>
+                            <h3 class="font-bold text-lg">${d.svc}</h3>
+                            <p class="text-gray-500 text-sm">Handled by ${d.doc}</p>
+                        </div>
+
+                        <div class="bg-gray-100 px-4 py-2 rounded-xl text-sm font-medium">
+                            ${d.date}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            recordsList.innerHTML = data.map((d, i) => `
+                <div class="record-card glass rounded-3xl p-5 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="font-bold text-lg text-gray-900">${d.svc} Record</h3>
+                        <p class="text-gray-500 text-sm mt-1">Issued on ${d.date}</p>
+                    </div>
+
+                    <button onclick="openModal(${i})"
+                        class="bg-gradient-to-r from-blue-600 to-cyan-500 text-white px-5 py-3 rounded-2xl shadow-lg hover:scale-105 transition font-medium">
+                        View Document
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        window.onload = init;
+    </script>
+
+</body>
+</html>
